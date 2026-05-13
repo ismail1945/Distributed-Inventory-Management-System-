@@ -15,9 +15,9 @@ public class InventoryRequest {
     @NotNull
     private Long warehouseId;
 
-    @Min(0)
+    @Min(value = 0, message = "Quantity cannot be negative")
     private int quantity;
 
-    @Min(0)
+    @Min(value = 0, message = "Reorder level cannot be negative")
     private int reorderLevel;
 }

@@ -12,7 +12,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -45,5 +48,24 @@ class InventoryServiceTest {
         assertThatThrownBy(() -> inventoryService.adjust(request))
                 .isInstanceOf(BadRequestException.class)
                 .hasMessageContaining("Insufficient stock");
+    }
+
+    @Test
+    void adjustShouldUpdateQuantityWhenStockRemainsPositive() {
+        InventoryAdjustmentRequest request = new InventoryAdjustmentRequest();
+        request.setProductId(1L);
+        request.setWarehouseId(2L);
+        request.setDelta(3);
+
+        Inventory inventory = new Inventory();
+        inventory.setQuantity(4);
+
+        when(inventoryRepository.findByProductIdAndWarehouseId(1L, 2L)).thenReturn(Optional.of(inventory));
+        when(inventoryRepository.save(any(Inventory.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Inventory updated = inventoryService.adjust(request);
+
+        assertThat(updated.getQuantity()).isEqualTo(7);
+        verify(inventoryRepository).save(inventory);
     }
 }
