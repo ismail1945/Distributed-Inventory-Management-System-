@@ -67,7 +67,7 @@ public class ProductService {
     private void mapRequestToProduct(ProductRequest request, Product product) {
         product.setName(request.getName().trim());
         product.setSku(request.getSku().trim());
-        product.setDescription(request.getDescription());
+        product.setDescription(sanitize(request.getDescription()));
         product.setPrice(request.getPrice());
         product.setCategory(request.getCategory().trim());
         product.setActive(request.getActive() == null || request.getActive());

@@ -23,8 +23,10 @@ mvn spring-boot:run
 
 Environment variables (optional):
 - `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`
-- `JWT_SECRET` (base64 secret)
+- `JWT_SECRET` (required, base64-encoded secret)
 - `JWT_EXPIRATION_SECONDS`
+
+For non-GET protected endpoints, include the `X-CSRF-TOKEN` value returned by the API along with your JWT bearer token.
 
 ## API Summary
 - `POST /api/auth/register`

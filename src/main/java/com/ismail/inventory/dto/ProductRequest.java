@@ -21,7 +21,7 @@ public class ProductRequest {
     private String description;
 
     @NotNull
-    @DecimalMin(value = "0.0")
+    @DecimalMin(value = "0.01")
     private BigDecimal price;
 
     @NotBlank
